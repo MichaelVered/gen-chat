@@ -1,0 +1,13 @@
+[
+  {"delay": 2, "entity_1": "Hello! I need help with my car insurance."},
+  {"delay": 3, "entity_2": "I'd be happy to help you with your car insurance needs. What specific assistance are you looking for?"},
+  {"delay": 2, "entity_1": "I want to compare different insurance companies and find the best rates."},
+  {"delay": 4, "entity_2": "I can help you compare insurance options. Let me search for the best rates from top providers in your area."},
+  {"delay": 3, "entity_2": "I found several competitive options for you. Would you like me to show you the details?"},
+  {"delay": 2, "entity_1": "Yes, please show me the options."},
+  {"delay": 2, "entity_2": "Here are the top 3 options I found:\n\n1. Company A: $120/month\n2. Company B: $135/month\n3. Company C: $110/month"},
+  {"delay": 3, "entity_1": "Company C looks good. Can you help me get started with them?"},
+  {"delay": 4, "entity_2": "Absolutely! I'll help you get started with Company C. I can guide you through the application process step by step."},
+  {"delay": 2, "entity_1": "Perfect! Thank you for your help."},
+  {"delay": 2, "entity_2": "You're welcome! I'm here if you need any further assistance with your insurance needs."}
+]
