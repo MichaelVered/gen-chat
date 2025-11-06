@@ -6,7 +6,7 @@ A realistic chat simulation GUI that displays conversations between two entities
 
 1. **Install Python** (if not already installed)
 2. **Download all files** to a folder
-3. **Run the server**: `python3 list_files.py`
+3. **Run the server**: `python3 start_server.py`
 4. **Open browser**: Go to `http://localhost:8000`
 
 ## 📁 Required Files
@@ -46,7 +46,7 @@ your-chat-folder/
 cd /path/to/your-chat-folder
 
 # Start the server
-python3 list_files.py
+python3 start_server.py
 ```
 
 You should see:
@@ -81,8 +81,6 @@ Press Ctrl+C to stop
 
 ### 🤖 Dynamic Status Indicators
 The AI assistant shows contextual status messages:
-
-#### General Status Indicators
 - 🔍 **Searching insurance offers...** - When searching/checking offers
 - 🌐 **Contacting insurance websites...** - When contacting insurers
 - 🧮 **Calculating savings...** - When doing calculations
@@ -90,28 +88,10 @@ The AI assistant shows contextual status messages:
 - 📊 **Analyzing options...** - When doing comparisons
 - 💭 **Thinking...** - For general processing
 
-#### Agent-to-Agent Communication Status
-When agents contact other specialist agents, unique status symbols appear:
-- 👤 **Contacting Client Profile Agent...** - When requesting client risk assessment
-- 📈 **Contacting Competitive Intelligence Agent...** - When gathering market data
-- 💰 **Contacting Bundle Pricing Agent...** - When calculating multi-policy pricing
-- 🔋 **Contacting EV Specialist Agent...** - When requesting EV-specific benefits
-- 🤝 **Contacting [Agent Name]...** - For other agent communications
-
-#### Agent Response Status
-When specialist agents respond, different symbols indicate the response:
-- 📋 **Client Profile Agent responding...** - Risk assessment data incoming
-- 📊 **Competitive Intelligence Agent responding...** - Market data incoming
-- 🧮 **Bundle Pricing Agent responding...** - Pricing calculations incoming
-- ⚡ **EV Specialist Agent responding...** - EV benefits data incoming
-- 💬 **[Agent Name] responding...** - Other agent responses
-
 ### 📝 Message Features
 - **Line break support** - `\n` characters render as line breaks
-- **Enhanced timing** - Realistic delays with 100% increased delays for agent communications
-- **Agent communication delays** - Longer processing times when contacting remote agents
+- **Proper timing** - Realistic delays based on content complexity
 - **Typing indicators** - Animated dots while waiting for responses
-- **Dynamic status symbols** - Unique icons for different types of agent interactions
 - **Message history** - Scroll to view previous messages
 
 ### 📁 File Management
@@ -152,20 +132,6 @@ server = HTTPServer(('localhost', 8001), FileListHandler)
 ]
 ```
 
-### Agent Communication Files
-For agent-to-agent communications, additional properties are supported:
-```json
-[
-  {"delay": 3, "entity_1": "Let me contact the Client Profile Agent.", "agent_contact": "Client Profile Agent"},
-  {"delay": 8, "entity_2": "Profile data received.", "agent_response": "Client Profile Agent"}
-]
-```
-
-**Agent Communication Properties:**
-- `agent_contact` - Indicates when an agent is contacting another specialist agent
-- `agent_response` - Indicates when a specialist agent is responding
-- **Enhanced delays** - Agent communications use 100% longer delays to simulate remote processing
-
 ### Entity Names (`entities_names.json`)
 ```json
 {
@@ -192,7 +158,7 @@ To access from other devices on your network:
    ipconfig | findstr "IPv4"
    ```
 
-2. **Modify server binding** in `list_files.py`:
+2. **Modify server binding** in `python3 start_server.py`:
    ```python
    # Change line 67 from:
    server = HTTPServer(('localhost', 8000), FileListHandler)
@@ -208,7 +174,7 @@ To access from other devices on your network:
 ### Sharing the Program
 1. **Zip all files** together
 2. **Share the zip file**
-3. **Recipient extracts** and runs `python3 list_files.py`
+3. **Recipient extracts** and runs `python3 start_server.py`
 
 ### Creating New Conversations
 1. **Create new `chat*.json` file** following the format above
@@ -237,7 +203,7 @@ ffmpeg -i input.mov -vf "fps=10,scale=800:-1:flags=lanczos" output.gif
 To update the program:
 1. **Stop the server** (Ctrl+C)
 2. **Replace files** with new versions
-3. **Restart server**: `python3 list_files.py`
+3. **Restart server**: `python3 start_server.py`
 
 ## 📞 Support
 

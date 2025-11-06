@@ -431,3 +431,36 @@ body {
         max-width: 85%;
     }
 }
+
+.message.entity-system {
+    justify-content: center;
+}
+
+.message.entity-system .message-content {
+    background: #e0e0e0; /* Light grey background */
+    color: #333;
+    text-align: center;
+    border-radius: 18px;
+    font-style: italic;
+    max-width: 60%; /* Adjust width as needed */
+}
+
+.message.entity-system .message-sender {
+    text-align: center;
+    color: #666;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 18px;
+    min-width: 150px;
+    max-width: 250px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    justify-content: center;
+    margin: 0 auto; /* Center the typing indicator */
+}

@@ -204,35 +204,72 @@ class ChatSimulator {
             this.chatComplete();
             return;
         }
-        
+
         const messageData = this.chatData[this.currentMessageIndex];
-        const delay = messageData.delay * 1000; // Convert to milliseconds
-        
-        // Show typing indicator before the message
-        this.showTypingIndicator(messageData);
-        
-        const timeout = setTimeout(() => {
+        console.log('Processing message:', messageData);
+        const delay = messageData.delay * 1000;
+        const delay1 = (messageData.delay_1 || 0) * 1000;
+        console.log(`Delay: ${delay}ms, Delay1: ${delay1}ms`);
+
+        this.showTypingIndicator(messageData, 'first');
+
+        const timeout1 = setTimeout(() => {
             this.hideTypingIndicator();
-            this.displayMessage(messageData);
-            this.currentMessageIndex++;
-            this.updateProgress();
-            this.updateMessageCounter();
+            this.displayMessage(messageData, 'first');
             
-            if (this.isPlaying && !this.isPaused) {
-                this.processNextMessage();
+            if (messageData.entity_3) {
+                console.log('Entity 3 found, waiting for delay1');
+                this.showTypingIndicator(messageData, 'third');
+
+                const timeout2 = setTimeout(() => {
+                    this.hideTypingIndicator();
+                    this.displayMessage(messageData, 'third');
+                    this.currentMessageIndex++;
+                    this.updateProgress();
+                    this.updateMessageCounter();
+
+                    if (this.isPlaying && !this.isPaused) {
+                        this.processNextMessage();
+                    }
+                }, delay1);
+                this.timeouts.push(timeout2);
+            } else {
+                console.log('No entity 3, proceeding to next message');
+                this.currentMessageIndex++;
+                this.updateProgress();
+                this.updateMessageCounter();
+
+                if (this.isPlaying && !this.isPaused) {
+                    this.processNextMessage();
+                }
             }
         }, delay);
-        
-        this.timeouts.push(timeout);
+
+        this.timeouts.push(timeout1);
     }
     
-    showTypingIndicator(messageData) {
+    showTypingIndicator(messageData, entityType) {
         const typingDiv = document.createElement('div');
         typingDiv.className = 'message typing-message';
         
+        let entityClass;
+
+        if (entityType === 'first') {
+            if (messageData.entity_1) {
+                entityClass = 'entity-1';
+            } else if (messageData.entity_2) {
+                entityClass = 'entity-2';
+            }
+        } else if (entityType === 'third') {
+            entityClass = 'entity-system'; // New class for system messages
+        }
+
+        if (entityClass) {
+            typingDiv.classList.add(entityClass);
+        }
+        
         // Determine which entity is typing - show typing on the same side as the upcoming message
-        if (messageData.entity_1) {
-            typingDiv.classList.add('entity-1'); // Show typing on the same side as entity_1 message
+        if (entityType === 'first' && messageData.entity_1) {
             // For entity_1 (customer), show simple typing indicator
             typingDiv.innerHTML = `
                 <div class="typing-indicator">
@@ -241,14 +278,26 @@ class ChatSimulator {
                     <div class="typing-dot"></div>
                 </div>
             `;
-        } else if (messageData.entity_2) {
-            typingDiv.classList.add('entity-2'); // Show typing on the same side as entity_2 message
+        } else if (entityType === 'first' && messageData.entity_2) {
             // For entity_2 (assistant), show contextual status based on message content
-            const statusInfo = this.getAssistantStatus(messageData);
+            const statusInfo = this.getAssistantStatus(messageData.entity_2);
             typingDiv.innerHTML = `
                 <div class="assistant-status">
                     <div class="status-icon">${statusInfo.icon}</div>
                     <div class="status-text">${statusInfo.text}</div>
+                    <div class="status-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+        } else if (entityType === 'third' && messageData.entity_3) {
+            // For entity_3 (system message), show a generic processing indicator
+            typingDiv.innerHTML = `
+                <div class="system-status">
+                    <div class="status-icon">⚙️</div>
+                    <div class="status-text">Processing...</div>
                     <div class="status-dots">
                         <div class="typing-dot"></div>
                         <div class="typing-dot"></div>
@@ -262,75 +311,13 @@ class ChatSimulator {
         this.scrollToBottom();
     }
     
-    getAssistantStatus(messageData) {
-        const messageText = (messageData.entity_1 || messageData.entity_2 || '').toLowerCase();
-        
-        // Agent contact status - unique symbols for each agent type
-        if (messageData.agent_contact) {
-            const agentType = messageData.agent_contact;
-            if (agentType.includes('Client Profile')) {
-                return {
-                    icon: '👤',
-                    text: `Contacting ${agentType}...`
-                };
-            } else if (agentType.includes('Competitive Intelligence')) {
-                return {
-                    icon: '📈',
-                    text: `Contacting ${agentType}...`
-                };
-            } else if (agentType.includes('Bundle Pricing')) {
-                return {
-                    icon: '💰',
-                    text: `Contacting ${agentType}...`
-                };
-            } else if (agentType.includes('EV Specialist')) {
-                return {
-                    icon: '🔋',
-                    text: `Contacting ${agentType}...`
-                };
-            } else {
-                return {
-                    icon: '🤝',
-                    text: `Contacting ${agentType}...`
-                };
-            }
-        }
-        
-        // Agent response status - unique symbols for responses
-        if (messageData.agent_response) {
-            const agentType = messageData.agent_response;
-            if (agentType.includes('Client Profile')) {
-                return {
-                    icon: '📋',
-                    text: `${agentType} responding...`
-                };
-            } else if (agentType.includes('Competitive Intelligence')) {
-                return {
-                    icon: '📊',
-                    text: `${agentType} responding...`
-                };
-            } else if (agentType.includes('Bundle Pricing')) {
-                return {
-                    icon: '🧮',
-                    text: `${agentType} responding...`
-                };
-            } else if (agentType.includes('EV Specialist')) {
-                return {
-                    icon: '⚡',
-                    text: `${agentType} responding...`
-                };
-            } else {
-                return {
-                    icon: '💬',
-                    text: `${agentType} responding...`
-                };
-            }
-        }
+    getAssistantStatus(messageText) {
+        const text = messageText.toLowerCase();
         
         // Search-related keywords
-        if (messageText.includes('check') || messageText.includes('search') || messageText.includes('find') || 
-            messageText.includes('analyze') || messageText.includes('cross-reference') || 
-            messageText.includes('offers from') || messageText.includes('insurers')) {
+        if (text.includes('check') || text.includes('search') || text.includes('find') || 
+            text.includes('analyze') || text.includes('cross-reference') || 
+            text.includes('offers from') || text.includes('insurers')) {
             return {
                 icon: '🔍',
                 text: 'Searching insurance offers...'
@@ -338,9 +325,9 @@ class ChatSimulator {
         }
         
         // Contact/API related keywords
-        if (messageText.includes('contact') || messageText.includes('check with') || 
-            messageText.includes('verified') || messageText.includes('confirmed') ||
-            messageText.includes('bundle discount') || messageText.includes('allianz')) {
+        if (text.includes('contact') || text.includes('check with') || 
+            text.includes('verified') || text.includes('confirmed') ||
+            text.includes('bundle discount') || text.includes('allianz')) {
             return {
                 icon: '🌐',
                 text: 'Contacting insurance websites...'
@@ -348,9 +335,9 @@ class ChatSimulator {
         }
         
         // Calculation/analysis keywords
-        if (messageText.includes('calculate') || messageText.includes('savings') || 
-            messageText.includes('total') || messageText.includes('bundle') ||
-            messageText.includes('€') || messageText.includes('premium')) {
+        if (text.includes('calculate') || text.includes('savings') || 
+            text.includes('total') || text.includes('bundle') ||
+            text.includes('€') || text.includes('premium')) {
             return {
                 icon: '🧮',
                 text: 'Calculating savings...'
@@ -358,9 +345,9 @@ class ChatSimulator {
         }
         
         // Processing/complex analysis
-        if (messageText.includes('optimize') || messageText.includes('combined') || 
-            messageText.includes('multi') || messageText.includes('complex') ||
-            messageText.includes('moment') || messageText.includes('processing')) {
+        if (text.includes('optimize') || text.includes('combined') || 
+            text.includes('multi') || text.includes('complex') ||
+            text.includes('moment') || text.includes('processing')) {
             return {
                 icon: '⚙️',
                 text: 'Processing complex data...'
@@ -368,9 +355,9 @@ class ChatSimulator {
         }
         
         // Comparison/analysis
-        if (messageText.includes('comparison') || messageText.includes('versus') || 
-            messageText.includes('current') || messageText.includes('proposed') ||
-            messageText.includes('detailed')) {
+        if (text.includes('comparison') || text.includes('versus') || 
+            text.includes('current') || text.includes('proposed') ||
+            text.includes('detailed')) {
             return {
                 icon: '📊',
                 text: 'Analyzing options...'
@@ -378,8 +365,8 @@ class ChatSimulator {
         }
         
         // General thinking/processing
-        if (messageText.includes('let me') || messageText.includes('i\'ll') || 
-            messageText.includes('considering') || messageText.includes('thinking')) {
+        if (text.includes('let me') || text.includes('i\'ll') || 
+            text.includes('considering') || text.includes('thinking')) {
             return {
                 icon: '💭',
                 text: 'Thinking...'
@@ -400,20 +387,26 @@ class ChatSimulator {
         }
     }
     
-    displayMessage(messageData) {
+    displayMessage(messageData, entityType) {
         const messageDiv = document.createElement('div');
         messageDiv.className = 'message';
         
         let entityName, messageText, entityClass;
         
-        if (messageData.entity_1) {
-            entityName = this.entities.entity_1;
-            messageText = messageData.entity_1;
-            entityClass = 'entity-1';
-        } else if (messageData.entity_2) {
-            entityName = this.entities.entity_2;
-            messageText = messageData.entity_2;
-            entityClass = 'entity-2';
+        if (entityType === 'first') {
+            if (messageData.entity_1) {
+                entityName = this.entities.entity_1;
+                messageText = messageData.entity_1;
+                entityClass = 'entity-1';
+            } else if (messageData.entity_2) {
+                entityName = this.entities.entity_2;
+                messageText = messageData.entity_2;
+                entityClass = 'entity-2';
+            }
+        } else if (entityType === 'third') {
+            entityName = "System"; // Generic name for system messages
+            messageText = messageData.entity_3;
+            entityClass = 'entity-system'; // New class for system messages
         }
         
         const currentTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
