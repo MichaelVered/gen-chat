@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- File Selection Screen -->
+    <div class="file-selection-container" id="fileSelectionContainer">
+        <div class="file-selection-box">
+            <h1>Select Chat File</h1>
+            <p>Choose a chat simulation file to load:</p>
+            <div class="file-selection-form">
+                <select id="chatFileSelect" class="file-select">
+                    <option value="">Loading files...</option>
+                </select>
+                <button id="loadChatBtn" class="btn btn-primary" disabled>Load Chat</button>
+            </div>
+            <div class="file-info">
+                <p>Available files will be loaded automatically</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Container (initially hidden) -->
+    <div class="chat-container" id="chatContainer" style="display: none;">
+        <div class="chat-header">
+            <div class="chat-title">
+                <h1 id="chatTitle">Loading...</h1>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Live</span>
+                </div>
+            </div>
+            <div class="chat-controls">
+                <button id="startBtn" class="btn btn-primary">Start Chat</button>
+                <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                <button id="backToFilesBtn" class="btn btn-secondary">Change File</button>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <p>Click "Start Chat" to begin the conversation simulation</p>
+            </div>
+        </div>
+        
+        <div class="chat-footer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="message-counter">
+                <span id="messageCounter">0 / 0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

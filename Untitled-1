@@ -1,0 +1,8 @@
+{
+    {"delay": 1, "entity_1": "Hello, I need your help"},
+    {"delay": 1, "entity_2": "I'm ready to help you"},
+    {"delay": 1, "entity_1": "I'm having trouble with my account, search this account number 1234567890"},
+    {"delay": 1, "entity_2": "I'm sorry to hear that, I'll help you with that, give me few seconds"},
+    {"rolling dots": 5},
+    {"delay": 1, "entity_2": "I have found the problem!"}
+}    
